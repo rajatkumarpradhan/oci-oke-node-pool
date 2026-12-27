@@ -1,0 +1,37 @@
+{
+  "cluster": {
+    "name": "prod-oke",
+    "kubernetes_version": "v1.30.2",
+    "type": "ENHANCED_CLUSTER"
+  },
+  "node_pools": [
+    {
+      "name": "web",
+      "node_shape": "VM.Standard.E5.Flex",
+      "node_shape_config": {"ocpus": 4, "memory_gbs": 32},
+      "node_count": 6,
+      "min_size": 3,
+      "max_size": 12,
+      "kubernetes_version": "v1.30.2",
+      "availability_domains": ["AD-1", "AD-2"],
+      "pod_requests_memory_gbs": 21.0,
+      "eviction_grace_seconds": 3600,
+      "labels": ["app=web"],
+      "taints": ["dedicated=web:NoSchedule"]
+    },
+    {
+      "name": "batch",
+      "node_shape": "VM.Standard.E5.Flex",
+      "node_shape_config": {"ocpus": 8, "memory_gbs": 64},
+      "node_count": 3,
+      "min_size": 2,
+      "max_size": 2,
+      "kubernetes_version": "v1.28.4",
+      "availability_domains": ["AD-1"],
+      "pod_requests_memory_gbs": 62.0,
+      "eviction_grace_seconds": 0,
+      "labels": ["workload=batch"],
+      "taints": []
+    }
+  ]
+}
